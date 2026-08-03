@@ -182,6 +182,14 @@ const calculateComplianceScore = (risks = []) => {
   return Math.max(0, 100 - Math.min(scorePenalty, 100));
 };
 
+const toPayrollMonth = (value) => {
+  const raw = String(value || "").trim();
+  if (/^\d{4}-(0[1-9]|1[0-2])$/.test(raw)) return raw;
+  return toMonthKey();
+};
+
+const round2 = (value) => Math.round((toNumber(value) + Number.EPSILON) * 100) / 100;
+
 const buildComplianceReport = ({ payroll, employees, declarations, regimeSelections, stateSlabs }) => {
   const risks = [
     ...tdsEngine({ payroll, declarations, regimeSelections }),
@@ -231,6 +239,70 @@ export const runComplianceDeepScan = onCall(async (request) => {
   await notifyHrIfCritical(report);
 
   return report;
+});
+
+export const finalizePayroll = onCall(async (request) => {
+  const uid = request.auth?.uid;
+  console.log("finalizePayroll triggered");
+  console.log("UID:", uid);
+
+  if (!uid) {
+    throw new Error("unauthenticated");
+  }
+
+  const month = toPayrollMonth(request.data?.month);
+  const year = month.slice(0, 4);
+  const monthNum = month.slice(5, 7);
+  const employeesSnapshot = await db.collection("users").doc(uid).collection("employees").get();
+  const employees = employeesSnapshot.docs.map((doc) => ({ employeeId: doc.id, ...doc.data() }));
+  console.log("Employees found:", employees.length);
+
+  const batch = db.batch();
+  const records = [];
+
+  employees.forEach((employee) => {
+    const employeeId = employee.employeeId;
+    const basic = round2(employee.basic ?? employee.basicSalary ?? 0);
+    const hra = round2(employee.hra ?? basic * 0.4);
+    const allowances = round2(employee.allowances ?? 0);
+    const gross = round2(basic + hra + allowances);
+    const pf = round2(employee.pfEligible === false ? 0 : basic * 0.12);
+    const esi = round2(employee.esiEligible === false ? 0 : gross * 0.0075);
+    const net = round2(gross - pf - esi);
+
+    const record = {
+      employeeId,
+      month,
+      basic,
+      hra,
+      allowances,
+      gross,
+      pf,
+      esi,
+      net,
+      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    };
+    records.push(record);
+    const ref = db.collection("users").doc(uid).collection("payrollRecords").doc(`${employeeId}_${month}`);
+    batch.set(ref, record, { merge: true });
+  });
+
+  const runId = `${month}_${Date.now()}`;
+  const runPayload = {
+    id: runId,
+    month,
+    year,
+    monthNum,
+    generatedAt: new Date(),
+    status: "Completed",
+    employeeCount: records.length,
+    totalPayout: round2(records.reduce((sum, item) => sum + toNumber(item.net), 0)),
+  };
+  const payrollRunsRef = db.collection("users").doc(uid).collection("payrollRuns");
+  batch.set(payrollRunsRef.doc(runId), runPayload, { merge: false });
+  await batch.commit();
+
+  return { success: true, count: employees.length, runId, run: runPayload, records };
 });
 
 export const scheduledComplianceDeepScan = onSchedule(

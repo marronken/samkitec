@@ -12,6 +12,7 @@ import runAttendanceFraudRules from './backend/complianceRules/attendanceFraudRu
 import runOvertimeRules from './backend/complianceRules/overtimeRules.js';
 import runSalaryAnomalyRules from './backend/complianceRules/salaryAnomalyRules.js';
 import { getPayrollForEmployee } from './payrollService.js';
+import { normalizePayrollRecord } from './payrollNormalization.js';
 
 const COLLECTIONS = {
   employees: 'employees',
@@ -28,6 +29,19 @@ const scanState = {
 };
 
 const ensureFirebaseReady = () => Boolean(window.firebaseDb && window.firestoreFunctions);
+const getCurrentUserId = () => window.firebaseAuth?.currentUser?.uid || window.currentUserId || null;
+const userCollectionRef = (db, collectionName) => {
+  const { collection } = window.firestoreFunctions;
+  const userId = getCurrentUserId();
+  if (!userId) throw new Error('Missing authenticated user context.');
+  return collection(db, 'users', userId, collectionName);
+};
+const userDocRef = (db, collectionName, ...segments) => {
+  const { doc } = window.firestoreFunctions;
+  const userId = getCurrentUserId();
+  if (!userId) throw new Error('Missing authenticated user context.');
+  return doc(db, 'users', userId, collectionName, ...segments);
+};
 const toLowerSeverity = (value = 'Low') => String(value).trim().toLowerCase();
 const severityRank = { LOW: 1, MEDIUM: 2, HIGH: 3, CRITICAL: 4 };
 
@@ -35,6 +49,8 @@ const toNumber = (value) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : 0;
 };
+
+const asNormalizedPayroll = (record) => (record ? normalizePayrollRecord(record) : null);
 
 const normalizeMonthInput = (monthInput, payrollRuns = []) => {
   if (!monthInput) return null;
@@ -94,8 +110,9 @@ const checkPfRule = ({ employee, payrollRecord }) => {
     });
   }
 
-  const basicSalary = toNumber(payrollRecord.basicSalary ?? payrollRecord.basic);
-  const pfDeduction = toNumber(payrollRecord.pf || payrollRecord.pfDeduction || payrollRecord.deductionsPF);
+  const normalizedPayroll = asNormalizedPayroll(payrollRecord);
+  const basicSalary = toNumber(normalizedPayroll?.basic ?? payrollRecord.basic);
+  const pfDeduction = toNumber(normalizedPayroll?.pf ?? payrollRecord.pf);
   const requiredPf = basicSalary * 0.12;
   if (pfDeduction + 0.01 >= requiredPf) return null;
 
@@ -124,7 +141,8 @@ const checkEsiRule = ({ employee, payrollRecord }) => {
     });
   }
 
-  const esiDeduction = toNumber(payrollRecord.esi || payrollRecord.esiDeduction || payrollRecord.deductionsESI);
+  const normalizedPayroll = asNormalizedPayroll(payrollRecord);
+  const esiDeduction = toNumber(normalizedPayroll?.esi ?? payrollRecord.esi);
   if (esiDeduction > 0) return null;
 
   return buildViolation({
@@ -140,9 +158,10 @@ const checkEsiRule = ({ employee, payrollRecord }) => {
 
 const checkNetPayMismatchRule = ({ employee, payrollRecord }) => {
   if (!payrollRecord) return null;
-  const earnings = toNumber(payrollRecord.gross ?? payrollRecord.earnings) || (toNumber(payrollRecord.basicSalary ?? payrollRecord.basic) + toNumber(payrollRecord.hra) + toNumber(payrollRecord.allowances));
-  const deductions = toNumber(payrollRecord.deductions);
-  const net = toNumber(payrollRecord.netSalary ?? payrollRecord.netPay ?? payrollRecord.net);
+  const normalizedPayroll = asNormalizedPayroll(payrollRecord);
+  const earnings = toNumber(normalizedPayroll?.gross ?? payrollRecord.gross) || (toNumber(payrollRecord.basic) + toNumber(payrollRecord.hra) + toNumber(payrollRecord.allowances));
+  const deductions = toNumber(normalizedPayroll?.deductions ?? payrollRecord.deductions);
+  const net = toNumber(normalizedPayroll?.net ?? payrollRecord.net);
   const expectedNet = earnings - deductions;
 
   if (Math.abs(expectedNet - net) < 0.5) return null;
@@ -161,8 +180,9 @@ const checkNetPayMismatchRule = ({ employee, payrollRecord }) => {
 const checkSalaryPaidForAbsentDaysRule = ({ employee, payrollRecord, attendanceSummary }) => {
   if (!payrollRecord || !attendanceSummary) return null;
   const absentDays = toNumber(attendanceSummary.absent);
-  const paidDays = toNumber(payrollRecord.paidDays || attendanceSummary.present);
-  const workingDays = toNumber(payrollRecord.workingDays || attendanceSummary.workingDays);
+  const normalizedPayroll = asNormalizedPayroll(payrollRecord);
+  const paidDays = toNumber(payrollRecord.paidDays || normalizedPayroll?.presentDays || attendanceSummary.present);
+  const workingDays = toNumber(normalizedPayroll?.workingDays || payrollRecord.workingDays || attendanceSummary.workingDays);
 
   if (!absentDays || paidDays < workingDays) return null;
 
@@ -238,8 +258,10 @@ const summarizeAttendanceByEmployeeForMonth = (records = {}, monthKey) => {
 
 
 const deleteExistingComplianceEventsForMonth = async (db, monthKey) => {
-  const { collection, getDocs, query, where, writeBatch } = window.firestoreFunctions;
-  const snapshot = await getDocs(query(collection(db, COLLECTIONS.complianceEvents), where('scanMonth', '==', monthKey)));
+  const { getDocs, query, where, writeBatch } = window.firestoreFunctions;
+  const snapshot = await getDocs(
+    query(userCollectionRef(db, COLLECTIONS.complianceEvents), where('scanMonth', '==', monthKey))
+  );
   if (snapshot.empty) return;
 
   let batch = writeBatch(db);
@@ -259,14 +281,14 @@ const deleteExistingComplianceEventsForMonth = async (db, monthKey) => {
 };
 
 const fetchCollectionAsArray = async (db, collectionName) => {
-  const { collection, getDocs } = window.firestoreFunctions;
-  const snapshot = await getDocs(collection(db, collectionName));
+  const { getDocs } = window.firestoreFunctions;
+  const snapshot = await getDocs(userCollectionRef(db, collectionName));
   return snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }));
 };
 
 const fetchAttendanceAsObject = async (db) => {
-  const { collection, getDocs } = window.firestoreFunctions;
-  const snapshot = await getDocs(collection(db, COLLECTIONS.attendance));
+  const { getDocs } = window.firestoreFunctions;
+  const snapshot = await getDocs(userCollectionRef(db, COLLECTIONS.attendance));
   const records = {};
   snapshot.forEach((docSnap) => {
     records[docSnap.id] = docSnap.data();
@@ -342,9 +364,9 @@ const buildEmployeeRuleResults = ({ employee, payrollRecord, payrollHistory, att
 };
 
 const writeEmployeeComplianceResult = async ({ db, runId, employeeId, summary, rules }) => {
-  const { doc, setDoc, serverTimestamp } = window.firestoreFunctions;
-  const summaryRef = doc(db, COLLECTIONS.complianceResults, runId, employeeId, 'summary');
-  const rulesRef = doc(db, COLLECTIONS.complianceResults, runId, employeeId, 'rules');
+  const { setDoc, serverTimestamp } = window.firestoreFunctions;
+  const summaryRef = userDocRef(db, COLLECTIONS.complianceResults, runId, employeeId, 'summary');
+  const rulesRef = userDocRef(db, COLLECTIONS.complianceResults, runId, employeeId, 'rules');
 
   try {
     await Promise.all([
@@ -358,9 +380,9 @@ const writeEmployeeComplianceResult = async ({ db, runId, employeeId, summary, r
 };
 
 const writeLegacySummary = async ({ db, employeeId, summary, allViolations }) => {
-  const { doc, setDoc, serverTimestamp } = window.firestoreFunctions;
-  const summaryRef = doc(db, COLLECTIONS.complianceViolationsLegacy, employeeId);
-  const violationsRef = doc(db, COLLECTIONS.complianceViolationsLegacy, employeeId, 'violations', 'list');
+  const { setDoc, serverTimestamp } = window.firestoreFunctions;
+  const summaryRef = userDocRef(db, COLLECTIONS.complianceViolationsLegacy, employeeId);
+  const violationsRef = userDocRef(db, COLLECTIONS.complianceViolationsLegacy, employeeId, 'violations', 'list');
 
   await Promise.all([
     setDoc(
@@ -402,7 +424,7 @@ const runComplianceScan = async (runIdMaybe = 'manual') => {
   }
 
   const db = window.firebaseDb;
-  const { collection, doc, serverTimestamp, writeBatch } = window.firestoreFunctions;
+  const { doc, serverTimestamp, writeBatch } = window.firestoreFunctions;
 
   scanState.inProgress = true;
 
@@ -435,9 +457,11 @@ const runComplianceScan = async (runIdMaybe = 'manual') => {
       const employeeId = getEmployeeId(employee);
       const attendanceSummary = attendanceByEmployee.get(employeeId);
       let payrollRecord = null;
+      let normalizedPayrollRecord = null;
 
       try {
         payrollRecord = await getPayrollForEmployee(employeeId, monthKey);
+        normalizedPayrollRecord = asNormalizedPayroll(payrollRecord);
       } catch (error) {
         console.error('[ComplianceEngine] Failed to fetch payroll record.', { employeeId, month: monthKey, error });
         violations.push(
@@ -483,11 +507,11 @@ const runComplianceScan = async (runIdMaybe = 'manual') => {
       }
 
       const checks = [
-        checkPfRule({ employee, payrollRecord }),
-        checkEsiRule({ employee, payrollRecord }),
-        checkNetPayMismatchRule({ employee, payrollRecord }),
-        checkSalaryPaidForAbsentDaysRule({ employee, payrollRecord, attendanceSummary }),
-        checkAttendanceVsWorkingDaysRule({ employee, payrollRecord, attendanceSummary }),
+        checkPfRule({ employee, payrollRecord: normalizedPayrollRecord || payrollRecord }),
+        checkEsiRule({ employee, payrollRecord: normalizedPayrollRecord || payrollRecord }),
+        checkNetPayMismatchRule({ employee, payrollRecord: normalizedPayrollRecord || payrollRecord }),
+        checkSalaryPaidForAbsentDaysRule({ employee, payrollRecord: normalizedPayrollRecord || payrollRecord, attendanceSummary }),
+        checkAttendanceVsWorkingDaysRule({ employee, payrollRecord: normalizedPayrollRecord || payrollRecord, attendanceSummary }),
         checkMissingStatutoryInfoRule({ employee }),
       ].filter(Boolean);
 
@@ -501,7 +525,7 @@ const runComplianceScan = async (runIdMaybe = 'manual') => {
       let ops = 0;
       for (const violation of violations) {
         const docId = `${monthKey}_${violation.employeeId}_${violation.ruleId}`;
-        batch.set(doc(collection(db, COLLECTIONS.complianceEvents), docId), {
+        batch.set(doc(userCollectionRef(db, COLLECTIONS.complianceEvents), docId), {
           ...violation,
           scanMonth: monthKey,
           createdAt: serverTimestamp(),
