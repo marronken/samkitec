@@ -1,22 +1,25 @@
 import {
-  collection,
-  deleteDoc,
-  doc,
-  getDoc,
   onSnapshot,
   orderBy,
   query,
-  setDoc,
+  where,
 } from 'firebase/firestore';
+import { httpsCallable } from 'firebase/functions';
 
-import { getFirestoreDb, getServerTimestamp } from './firebaseService.js';
+import {
+  getFirestoreDb,
+  getUserScopedCollectionRef,
+  getFunctionsService,
+} from './firebaseService.js';
 
-const PAYROLL_COLLECTION = 'payrollRecords';
+const PAYROLL_RUNS_COLLECTION = 'payrollRuns';
+const PAYROLL_SUMMARY_COLLECTION = 'payrollRecords';
 
-export const listenPayrollRuns = (onSuccess, onError) => {
-  const db = getFirestoreDb();
+export const listenPayrollRuns = (month, onSuccess, onError, userId) => {
+  getFirestoreDb();
   const payrollQuery = query(
-    collection(db, PAYROLL_COLLECTION),
+    getUserScopedCollectionRef(PAYROLL_RUNS_COLLECTION, userId),
+    where('month', '==', month),
     orderBy('generatedAt', 'desc')
   );
 
@@ -35,53 +38,23 @@ export const listenPayrollRuns = (onSuccess, onError) => {
   );
 };
 
-export const savePayrollRun = async (payload) => {
-  const db = getFirestoreDb();
-  const employeeId = String(payload.employeeId || '').trim();
-  const month = String(payload.month || '').trim();
-
-  if (!employeeId || !month) {
-    throw new Error('savePayrollRun requires both employeeId and month.');
-  }
-
-  const docId = `${employeeId}_${month}`;
-  const payrollRef = doc(db, PAYROLL_COLLECTION, docId);
-  const payrollRecord = {
-    employeeId,
-    month,
-    basic: Number(payload.basic ?? payload.basicSalary ?? 0),
-    hra: Number(payload.hra ?? 0),
-    allowances: Number(payload.allowances ?? 0),
-    pf: Number(payload.pf ?? 0),
-    esi: Number(payload.esi ?? 0),
-    deductions: Number(payload.deductions ?? 0),
-    gross: Number(payload.gross ?? payload.earnings ?? 0),
-    net: Number(payload.net ?? payload.netSalary ?? payload.netPay ?? 0),
-    generatedAt: getServerTimestamp(),
-  };
-
-  await setDoc(payrollRef, payrollRecord, { merge: true });
-  return docId;
+export const finalizePayrollRun = async ({ month }) => {
+  console.log('Calling finalizePayroll...');
+  const callable = httpsCallable(getFunctionsService(), 'finalizePayroll');
+  const result = await callable({ month });
+  console.log('Function result:', result);
+  return result.data;
 };
 
-export const getPayrollForEmployee = async (employeeId, month) => {
-  const db = getFirestoreDb();
-  const safeEmployeeId = String(employeeId || '').trim();
-  const safeMonth = String(month || '').trim();
-
-  if (!safeEmployeeId || !safeMonth) {
-    throw new Error('getPayrollForEmployee requires both employeeId and month.');
-  }
-
-  const payrollRef = doc(db, PAYROLL_COLLECTION, `${safeEmployeeId}_${safeMonth}`);
-  const snapshot = await getDoc(payrollRef);
-
-  if (!snapshot.exists()) return null;
-
-  return { id: snapshot.id, ...snapshot.data() };
-};
-
-export const deletePayrollRun = async (runId) => {
-  const db = getFirestoreDb();
-  await deleteDoc(doc(db, PAYROLL_COLLECTION, runId));
-};
+export const listenPayrollRecordsForMonth = (month, onSuccess, onError, userId) =>
+  onSnapshot(
+    query(
+      getUserScopedCollectionRef(PAYROLL_SUMMARY_COLLECTION, userId),
+      where('month', '==', month),
+      orderBy('createdAt', 'desc')
+    ),
+    (snapshot) => onSuccess(snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }))),
+    (error) => {
+      if (onError) onError(error);
+    }
+  );

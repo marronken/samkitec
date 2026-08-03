@@ -45,121 +45,135 @@
         
         /* Login Page Styles */
         .login-container {
-            font-family: 'Arial', sans-serif;
-            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
             margin: 0;
-            padding: 0;
+            padding: 24px;
             height: 100vh;
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            color: #333;
+            justify-content: center;
         }
         
         .login-box {
-            background-color: #2ecc71;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            padding: 40px;
-            width: 400px;
-            max-width: 90%;
-            transition: all 0.3s ease;
+            width: 360px;
+            max-width: 100%;
+            background: #FFFFFF;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-box * {
+            transition: all 0.2s ease;
         }
 
         .login-logo {
-            width: 140px;
-            height: auto;
+            height: 60px;
+            width: auto;
+            object-fit: contain;
             display: block;
-            margin: 0 auto 18px;
-        }
-        
-        .login-box h2 {
-            text-align: center;
-            margin-bottom: 30px;
-            color: white;
-            font-size: 24px;
-            position: relative;
+            margin: 0 auto 12px;
         }
         
         .login-title {
             text-align: center;
-            font-size: 24px;
-            font-weight: bold;
-            color: white;
             margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-            width: 100%;
             display: flex;
             flex-direction: column;
-            align-items: center;
+            gap: 4px;
+        }
+
+        .login-title .brand {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #0F172A;
+        }
+
+        .login-title .tagline {
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.4;
+        }
+
+        .login-form-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #334155;
         }
         
-        .form-group label {
+        #login-form .form-group,
+        #signup-form .form-group {
+            margin-bottom: 16px;
+            width: 100%;
+        }
+        
+        #login-form .form-group label,
+        #signup-form .form-group label {
             display: block;
             margin-bottom: 8px;
+            font-size: 13px;
             font-weight: 500;
-            width: 100%;
-            max-width: 300px;
-            text-align: left;
-            color: white;
+            color: #475569;
         }
         
-        .form-group input {
+        #login-form .form-group input,
+        #signup-form .form-group input {
             width: 100%;
-            max-width: 300px;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
-            transition: border 0.3s;
-            box-sizing: border-box;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            font-size: 14px;
+            color: #0F172A;
+            background: #FFFFFF;
         }
         
-        .form-group input:focus {
-            border-color: #27ae60;
+        #login-form .form-group input:focus,
+        #signup-form .form-group input:focus {
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
             outline: none;
         }
         
-        .form-group button {
+        #login-form .form-group button,
+        #signup-form .form-group button {
             width: 100%;
-            max-width: 300px;
-            padding: 12px;
-            background-color: #27ae60;
+            padding: 10px;
+            background: #1E3A8A;
+            color: #FFFFFF;
+            border-radius: 8px;
             border: none;
-            border-radius: 4px;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 500;
             cursor: pointer;
-            transition: background-color 0.3s;
-            margin-top: 10px;
+            margin-top: 4px;
         }
         
-        .form-group button:hover {
-            background-color: #219653;
+        #login-form .form-group button:hover,
+        #signup-form .form-group button:hover {
+            background: #1D4ED8;
         }
         
         .toggle-form {
             text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-            width: 100%;
-            color: white;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #64748B;
         }
         
         .toggle-form a {
-            color: white;
+            color: #1D4ED8;
             text-decoration: none;
             font-weight: 600;
             cursor: pointer;
         }
         
         .toggle-form a:hover {
+            color: #1E3A8A;
             text-decoration: underline;
         }
         
@@ -168,21 +182,20 @@
         }
         
         .error-message {
-            color: #e74c3c;
+            color: #DC2626;
             font-size: 14px;
             margin-top: 5px;
             display: none;
             width: 100%;
-            max-width: 300px;
             text-align: left;
         }
 
         .connection-panel {
-            margin-top: 25px;
-            padding: 15px;
+            margin-top: 20px;
+            padding: 14px;
             border-radius: 8px;
-            background-color: rgba(0, 0, 0, 0.1);
-            color: white;
+            background-color: #F8FAFC;
+            color: #0F172A;
         }
 
         .firebase-status {
@@ -191,8 +204,8 @@
             gap: 12px;
             padding: 12px;
             border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background-color: rgba(0, 0, 0, 0.15);
+            border: 1px solid #E2E8F0;
+            background-color: #FFFFFF;
             transition: var(--transition);
         }
 
@@ -242,17 +255,17 @@
             max-width: 300px;
             padding: 10px;
             margin-top: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            border: 1px solid #CBD5E1;
             border-radius: 6px;
-            background: transparent;
-            color: white;
+            background: #FFFFFF;
+            color: #334155;
             font-weight: 600;
             cursor: pointer;
             transition: background 0.3s ease;
         }
 
         .connection-retry-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: #F1F5F9;
         }
 
         .connection-hint {
@@ -283,6 +296,17 @@
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 16px;
+            }
+
+            .login-box {
+                width: 100%;
+                padding: 24px 20px;
+            }
         }
         
         /* Sidebar Styles */
@@ -2337,13 +2361,14 @@
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-        import { 
-            getAuth, 
-            createUserWithEmailAndPassword, 
-            signInWithEmailAndPassword, 
-            onAuthStateChanged, 
-            signOut 
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            onAuthStateChanged,
+            signOut
         } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
         import {
             getFirestore,
             collection,
@@ -2362,7 +2387,8 @@
             where,
             getDoc,
             onSnapshot
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
         import {
             getStorage,
             ref as storageRef,
@@ -2371,19 +2397,38 @@
         } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-storage.js";
 
         const firebaseConfig = {
-             apiKey: "AIzaSyDytXwqVBTKJBBpTymDadTpmt8CR0LQSCM",
-  authDomain: "wagewise-payroll-e6a84.firebaseapp.com",
-  projectId: "wagewise-payroll-e6a84",
-  storageBucket: "wagewise-payroll-e6a84.firebasestorage.app",
-  messagingSenderId: "1077952021877",
-  appId: "1:1077952021877:web:6844674a44973506d2bf3c"
-};
+            apiKey: "AIzaSyDytXwqVBTKJBBpTymDadTpmt8CR0LQSCM",
+            authDomain: "wagewise-payroll-e6a84.firebaseapp.com",
+            projectId: "wagewise-payroll-e6a84",
+            storageBucket: "wagewise-payroll-e6a84.firebasestorage.app",
+            messagingSenderId: "1077952021877",
+            appId: "1:1077952021877:web:6844674a44973506d2bf3c"
+        };
 
-        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
         window.firebaseDb = db;
+        window.firebaseAuth = auth;
+
+        window.firestoreFunctions = {
+            collection,
+            getDocs,
+            query,
+            addDoc,
+            serverTimestamp,
+            writeBatch,
+            doc,
+            setDoc,
+            orderBy,
+            deleteDoc,
+            updateDoc,
+            where,
+            getDoc,
+            onSnapshot
+        };
+
         console.log("window.firebaseDb set:", window.firebaseDb);
         const storage = getStorage(app);
         const firebaseState = {
@@ -2395,6 +2440,9 @@
         };
         window.firebaseState = firebaseState;
 
+        let currentUserId = null;
+        window.currentUserId = null;
+
         const firebaseConnectionSnapshot = {
             status: 'checking',
             message: 'Checking Firebase connection...'
@@ -2402,6 +2450,8 @@
 
         function setAuthenticatedFirebaseContext(user) {
             firebaseState.user = user;
+            currentUserId = user?.uid || null;
+            window.currentUserId = currentUserId;
             window.firebaseUser = user;
             window.firebaseAuth = auth;
             window.firebaseDb = db;
@@ -2431,11 +2481,32 @@
 
         function clearAuthenticatedFirebaseContext() {
             firebaseState.user = null;
+            currentUserId = null;
+            window.currentUserId = null;
             window.firebaseUser = null;
-            window.firebaseAuth = null;
-            window.firebaseDb = null;
-            window.firestoreFunctions = null;
-            window.storageFunctions = null;
+            window.firebaseAuth = auth;
+            window.firebaseDb = db;
+            window.firestoreFunctions = {
+                collection,
+                getDocs,
+                query,
+                addDoc,
+                serverTimestamp,
+                writeBatch,
+                doc,
+                setDoc,
+                orderBy,
+                deleteDoc,
+                updateDoc,
+                where,
+                getDoc,
+                onSnapshot,
+            };
+            window.storageFunctions = {
+                storageRef,
+                uploadBytes,
+                getDownloadURL
+            };
         }
 
         clearAuthenticatedFirebaseContext();
@@ -2471,11 +2542,18 @@
                 return false;
             }
 
+            if (!currentUserId) {
+                const message = 'Sign in to run the Firebase connectivity test.';
+                setFirebaseConnectionState('warning', message);
+                if (showAlerts) alert(message);
+                return false;
+            }
+
             try {
                 setFirebaseConnectionState('checking', 'Contacting Firebase services...');
                 await new Promise((resolve, reject) => {
                     const unsubscribe = onSnapshot(
-                        collection(db, 'employees'),
+                        doc(db, 'users', currentUserId),
                         () => {
                             unsubscribe();
                             resolve();
@@ -2569,6 +2647,7 @@
 
         async function runTestWriteRead(testDocId) {
             if (!db) return { testWrite: false, testRead: false, docId: null };
+            if (!currentUserId) return { testWrite: false, testRead: false, docId: null };
             const docId = testDocId || `diagnostic_${Date.now()}`;
             const docRef = doc(db, 'connectivityDiagnostics', docId);
             const payload = {
@@ -2597,11 +2676,12 @@
 
         async function testRealtimeListener() {
             if (!db) return false;
+            if (!currentUserId) return false;
             let unsubscribe = () => {};
             let timeoutId;
             const listenPromise = new Promise((resolve) => {
                 unsubscribe = onSnapshot(
-                    collection(db, 'attendanceRecords'),
+                    collection(db, 'users', currentUserId, 'attendanceRecords'),
                     (snap) => {
                         console.log('[RealtimeTest] Listener triggered. Docs:', snap.size);
                         unsubscribe();
@@ -2638,6 +2718,10 @@
                 testRead: false,
                 realtimeListener: false
             };
+
+            if (!currentUserId) {
+                return result;
+            }
 
             try {
                 if (!db || !auth) {
@@ -2814,25 +2898,32 @@
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 setAuthenticatedFirebaseContext(user);
-                updateExpenseNavVisibility();
+                window.updateExpenseNavVisibility?.();
                 console.log("User logged in:", user.email);
                 document.getElementById('logged-in-user').textContent = user.email;
+                stopRealtimeListeners();
+                resetAppState();
                 // Hide login page and show application
                 document.getElementById('login-page').style.display = 'none';
                 document.getElementById('app-container').style.display = 'none';
-                showSplashScreen(async () => {
+                const handlePostLoginInitialization = async () => {
                     document.getElementById('app-container').style.display = 'flex';
                     setFirebaseConnectionState('success', 'Authenticated with Firebase.');
-                    // Initialize the application
                     await initializeApplication();
-                });
+                    await startRealtimeListeners();
+                };
+
+                if (typeof showSplashScreen === "function") {
+                    showSplashScreen(handlePostLoginInitialization);
+                } else {
+                    handlePostLoginInitialization();
+                }
             } else {
                 clearAuthenticatedFirebaseContext();
                 console.log("No user logged in.");
-                updateExpenseNavVisibility();
-                if (typeof window.teardownRealtimeListeners === 'function') {
-                    window.teardownRealtimeListeners();
-                }
+                window.updateExpenseNavVisibility?.();
+                stopRealtimeListeners();
+                resetAppState();
                 const splashScreen = document.getElementById('splash-screen');
                 if (splashScreen) {
                     splashScreen.classList.remove('active');
@@ -2851,9 +2942,12 @@
         <div class="login-box">
             <!-- Login Form -->
             <div id="login-form">
-                <img src="./assets/Abstract eye logo with vibrant accents.png" alt="eye logo" class="login-logo">
-                <div class="login-title"> EYE HOSPITAL</div>
-                <h2>Login</h2>
+                <img src="assets/logo_eye.png" alt="Orakis logo" class="login-logo">
+                <div class="login-title">
+                    <span class="brand">Orakis</span>
+                    <span class="tagline">Smart Payroll & Compliance</span>
+                </div>
+                <div class="login-form-title">Welcome back</div>
                 <div class="form-group">
                     <label for="login-email">Email</label>
                     <input type="email" id="login-email" name="loginEmail" placeholder="Enter your email">
@@ -2874,9 +2968,12 @@
             
             <!-- Signup Form -->
             <div id="signup-form" class="hidden">
-                <img src="./assets/Abstract eye logo with vibrant accents.png" alt="eye logo" class="login-logo">
-                <div class="login-title">Samkitec Resources</div>
-                <h2>Sign Up</h2>
+                <img src="assets/logo_eye.png" alt="Orakis logo" class="login-logo">
+                <div class="login-title">
+                    <span class="brand">Orakis</span>
+                    <span class="tagline">Smart Payroll & Compliance</span>
+                </div>
+                <div class="login-form-title">Create your account</div>
                 <div class="form-group">
                     <label for="signup-email">Email</label>
                     <input type="email" id="signup-email" name="signupEmail" placeholder="Enter your email">
@@ -2922,7 +3019,7 @@
 
     <!-- Splash Screen -->
     <div id="splash-screen" class="splash-screen" aria-hidden="true">
-        <img src="./assets/Abstract eye logo with vibrant accents.png" alt="eye logo" class="splash-logo animate-fadeZoom">
+       <img src="assets/logo_eye.png" alt="Orakis Logo" class="splash-logo animate-fadeZoom">
     </div>
 
     <!-- Main Application (Initially hidden) -->
@@ -4639,7 +4736,26 @@
     <script type="module" src="./backend/expenseRecordService.js"></script>
     <script type="module" src="./expenseRecordUI.js"></script>
     <script src="payrollAnomalyDetector.js"></script>
-    <script>
+    <script type="module">
+        import {
+            getFirestore,
+            collection,
+            doc,
+            query,
+            where,
+            onSnapshot,
+            getDocs,
+            addDoc,
+            serverTimestamp,
+            setDoc,
+            orderBy,
+            deleteDoc,
+            updateDoc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+        const db = window.firebaseDb || getFirestore();
+
         const EMPLOYEE_STORAGE_KEY = 'employees';
         const ILLEGAL_ID_CHARS = /[\/\\\?#%\.\[\]]/g;
         let employees = [];
@@ -4649,14 +4765,7 @@
         }
 
         function loadEmployeesFromStorage() {
-            try {
-                const stored = localStorage.getItem(EMPLOYEE_STORAGE_KEY);
-                employees = stored ? JSON.parse(stored) : [];
-            } catch (error) {
-                console.error('Failed to read employees from storage:', error);
-                employees = [];
-            }
-            employees = employees.map(normalizeEmployeeRecord);
+            employees = [];
         }
 
         function persistEmployees() {
@@ -4717,11 +4826,11 @@
 
         const PAYROLL_COLLECTION = 'payrollRecords';
         const ATTENDANCE_COLLECTION = 'attendanceRecords';
-        let attendanceRecords = JSON.parse(localStorage.getItem('attendanceRecords')) || {};
-        let monthlyReports = JSON.parse(localStorage.getItem('monthlyReports')) || {};
-        let savedDays = JSON.parse(localStorage.getItem('savedDays')) || [];
-        let payrollRecords = JSON.parse(localStorage.getItem('payrollRecords')) || [];
-        let payrollRuns = JSON.parse(localStorage.getItem('payrollRuns')) || [];
+        let attendanceRecords = {};
+        let monthlyReports = {};
+        let savedDays = [];
+        let payrollRecords = [];
+        let payrollRuns = [];
         window.selectedComplianceTarget = null;
         let statutoryPayments = JSON.parse(localStorage.getItem('statutoryPayments')) || {};
         let companySettings = JSON.parse(localStorage.getItem('companySettings')) || {
@@ -4739,12 +4848,12 @@
         let employeesSeeded = false;
         let attendanceSeeded = false;
         let payrollSeeded = false;
-        const realtimeUnsubscribers = {
-            employees: null,
-            attendance: null,
-            payroll: null,
-            notifications: null
-        };
+        let realtimeUnsubs = [];
+        let complianceUnsubs = [];
+        let employeesUnsub = null;
+        let attendanceUnsub = null;
+        let payrollUnsub = null;
+        let notificationsUnsub = null;
         const initialSnapshotState = {
             employees: false,
             attendance: false,
@@ -4779,13 +4888,17 @@
             loadDashboardData();
         }
 
-        function teardownRealtimeListeners() {
-            Object.keys(realtimeUnsubscribers).forEach(key => {
-                if (typeof realtimeUnsubscribers[key] === 'function') {
-                    realtimeUnsubscribers[key]();
+        function stopRealtimeListeners() {
+            realtimeUnsubs.forEach((unsub) => {
+                if (typeof unsub === 'function') {
+                    unsub();
                 }
-                realtimeUnsubscribers[key] = null;
             });
+            realtimeUnsubs = [];
+            employeesUnsub = null;
+            attendanceUnsub = null;
+            payrollUnsub = null;
+            notificationsUnsub = null;
             realtimeReady = false;
             pendingDashboardRefresh = false;
             employeesSeeded = false;
@@ -4794,6 +4907,25 @@
             Object.keys(initialSnapshotState).forEach(key => {
                 initialSnapshotState[key] = false;
             });
+        }
+
+        function resetAppState() {
+            employees = [];
+            attendanceRecords = {};
+            payrollRecords = [];
+            payrollRuns = [];
+            monthlyReports = {};
+            savedDays = [];
+            window.employees = [];
+            window.attendance = [];
+            window.payroll = [];
+            document.querySelectorAll('tbody').forEach((el) => {
+                el.innerHTML = '';
+            });
+            const dashboard = document.getElementById('dashboard');
+            if (dashboard) {
+                dashboard.innerHTML = `<h2>👋 Welcome</h2><p>No data yet. Start by adding your first employee.</p>`;
+            }
         }
 
         function injectHeaderLogos() {
@@ -4844,6 +4976,7 @@
                 }
             }, 2000);
         }
+        window.showSplashScreen = showSplashScreen;
 
         // Initialize the application
         async function initializeApplication() {
@@ -4900,21 +5033,27 @@
             updateAttendanceSummary();
             updateAttendanceSaveButtonState();
 
-            // Sync with Firebase (non-blocking for other features)
-            try {
-                console.log('[Realtime] Starting Firestore listeners...');
-                await startRealtimeListeners();
-                console.log('[Realtime] Firestore listeners active.');
-            } catch (error) {
-                console.error('[Realtime] Failed to start listeners:', error);
-            }
-
             requestDashboardRefresh('init');
             syncCompanySettingsWithFirebase();
         }
 
         // Enhanced Firebase Sync Functions
+        function getUserCollectionRef(collectionName) {
+            if (!currentUserId) {
+                throw new Error("User not authenticated");
+            }
+            return collection(db, 'users', currentUserId, collectionName);
+        }
+
+        function getUserDocRef(collectionName, docId) {
+            if (!currentUserId) {
+                throw new Error("User not authenticated");
+            }
+            return doc(db, 'users', currentUserId, collectionName, docId);
+        }
+
         async function startRealtimeListeners() {
+            if (!currentUserId) return;
             const listeners = [
                 startEmployeesListener(),
                 startAttendanceListener(),
@@ -4925,22 +5064,48 @@
             await Promise.all(listeners);
         }
 
+        function tryRunCompliance() {
+            const empReady = Array.isArray(window.employees) && window.employees.length > 0;
+            const payReady = Array.isArray(window.payroll) && window.payroll.length > 0;
+            const attReady = Array.isArray(window.attendance) && window.attendance.length > 0;
+
+            console.log("🧪 Compliance readiness:", {
+                employees: window.employees?.length,
+                payroll: window.payroll?.length,
+                attendance: window.attendance?.length
+            });
+
+            if (empReady && payReady && attReady) {
+                console.log("🔥 All data ready → running compliance");
+                if (window.ComplianceService) {
+                    window.ComplianceService.isScanning = false;
+                    window.ComplianceService.runPayrollRules({
+                        employees: window.employees,
+                        payroll: window.payroll,
+                        attendance: window.attendance
+                    });
+                }
+            } else {
+                console.log("⏳ Waiting for full dataset...");
+            }
+        }
+
         function startEmployeesListener() {
-            if (!ensureFirebaseReady('employees')) return Promise.resolve(false);
+            if (!currentUserId || !ensureFirebaseReady('employees')) return Promise.resolve(false);
 
             updateSyncStatus('employees', 'syncing');
             console.log('[Employees] Firestore listener start.');
 
-            if (typeof realtimeUnsubscribers.employees === 'function') {
-                realtimeUnsubscribers.employees();
+            if (typeof employeesUnsub === 'function') {
+                employeesUnsub();
             }
 
             return new Promise(resolve => {
                 let resolved = false;
                 const { collection, onSnapshot } = window.firestoreFunctions;
 
-                realtimeUnsubscribers.employees = onSnapshot(
-                    collection(window.firebaseDb, 'employees'),
+                employeesUnsub = onSnapshot(
+                    getUserCollectionRef('employees'),
                     (snapshot) => {
                         console.log('[Employees] Snapshot success.', { count: snapshot.size });
                         const remoteEmployees = snapshot.docs.map(docSnap => {
@@ -4948,25 +5113,19 @@
                             return normalizeEmployeeRecord({ ...docSnap.data(), employeeId: safeId });
                         });
 
-                        if (snapshot.empty && employees.length > 0 && !employeesSeeded) {
-                            console.log('[Employees] Remote empty, seeding from local state.');
-                            employeesSeeded = true;
-                            pushEmployeesToFirebase().catch(error => {
-                                console.error('[Employees] Failed to seed remote data:', error);
-                            });
-                        } else if (!snapshot.empty) {
-                            employees = remoteEmployees;
-                            persistEmployees();
-                            console.log('[Employees] State updated.', { total: employees.length });
-                            renderEmployeeTable();
-                            populatePayrollEmployeeDropdown();
-                            populateReportEmployeeDropdown();
-                            if (typeof updateComplianceRiskUI === 'function') {
-                                console.log('[ComplianceRisk] refresh after employee snapshot');
-                                updateComplianceRiskUI();
-                            }
-                            requestDashboardRefresh('employees');
+                        employees = snapshot.empty ? [] : remoteEmployees;
+                        window.employees = [...employees];
+                        persistEmployees();
+                        console.log('[Employees] State updated.', { total: employees.length });
+                        renderEmployeeTable();
+                        populatePayrollEmployeeDropdown();
+                        populateReportEmployeeDropdown();
+                        if (typeof updateComplianceRiskUI === 'function') {
+                            console.log('[ComplianceRisk] refresh after employee snapshot');
+                            updateComplianceRiskUI();
                         }
+                        tryRunCompliance();
+                        requestDashboardRefresh('employees');
 
                         updateSyncStatus('employees', 'synced');
                         setSyncError('employees', '');
@@ -4978,6 +5137,9 @@
                     },
                     (error) => {
                         console.error('[Employees] Snapshot failure:', error);
+                        employees = [];
+                        window.employees = [];
+                        renderEmployeeTable();
                         updateSyncStatus('employees', 'error');
                         setSyncError('employees', describeSyncError(error));
                         markInitialSnapshot('employees');
@@ -4987,6 +5149,7 @@
                         }
                     }
                 );
+                realtimeUnsubs.push(employeesUnsub);
             });
         }
 
@@ -5010,36 +5173,36 @@
         }
 
         async function saveEmployeeToFirebase(id, data) {
-            if (!ensureFirebaseReady('employees')) return;
+            if (!currentUserId || !ensureFirebaseReady('employees')) return;
             const { doc, setDoc } = window.firestoreFunctions;
             const normalized = normalizeEmployeeRecord(data);
             const safeId = sanitizeId(id);
-            await setDoc(doc(window.firebaseDb, 'employees', safeId), { ...normalized, employeeId: safeId, id: safeId });
+            await setDoc(getUserDocRef('employees', safeId), { ...normalized, employeeId: safeId, id: safeId });
         }
 
         async function deleteEmployeeFromFirebase(id) {
-            if (!ensureFirebaseReady('employees')) return;
+            if (!currentUserId || !ensureFirebaseReady('employees')) return;
             const { doc, deleteDoc } = window.firestoreFunctions;
             const safeId = sanitizeId(id);
-            await deleteDoc(doc(window.firebaseDb, 'employees', safeId));
+            await deleteDoc(getUserDocRef('employees', safeId));
         }
 
         function startAttendanceListener() {
-            if (!ensureFirebaseReady('attendance')) return Promise.resolve(false);
+            if (!currentUserId || !ensureFirebaseReady('attendance')) return Promise.resolve(false);
 
             updateSyncStatus('attendance', 'syncing');
             console.log('[Attendance] Firestore listener start.');
 
-            if (typeof realtimeUnsubscribers.attendance === 'function') {
-                realtimeUnsubscribers.attendance();
+            if (typeof attendanceUnsub === 'function') {
+                attendanceUnsub();
             }
 
             return new Promise(resolve => {
                 let resolved = false;
                 const { collection, onSnapshot } = window.firestoreFunctions;
 
-                realtimeUnsubscribers.attendance = onSnapshot(
-                    collection(window.firebaseDb, ATTENDANCE_COLLECTION),
+                attendanceUnsub = onSnapshot(
+                    getUserCollectionRef(ATTENDANCE_COLLECTION),
                     (snapshot) => {
                         console.log('[Attendance] Snapshot success.', { count: snapshot.size });
                         const firebaseAttendance = {};
@@ -5047,28 +5210,22 @@
                             firebaseAttendance[docSnap.id] = docSnap.data();
                         });
 
-                        if (snapshot.empty && Object.keys(attendanceRecords).length > 0 && !attendanceSeeded) {
-                            console.log('[Attendance] Remote empty, seeding from local state.');
-                            attendanceSeeded = true;
-                            pushAttendanceToFirebase().catch(error => {
-                                console.error('[Attendance] Failed to seed remote data:', error);
-                            });
-                        } else if (!snapshot.empty) {
-                            attendanceRecords = firebaseAttendance;
-                            localStorage.setItem('attendanceRecords', JSON.stringify(attendanceRecords));
-                            console.log('[Attendance] State updated.', {
-                                dates: Object.keys(attendanceRecords).length
-                            });
-                            if (typeof updateComplianceRiskUI === 'function') {
-                                console.log('[ComplianceRisk] refresh after attendance snapshot');
-                                updateComplianceRiskUI();
-                            }
-                            renderEmployeeAttendanceList();
-                            updateAttendanceSummary();
-                            updateAttendanceSaveButtonState();
-                            renderAttendanceHeatmap();
-                            requestDashboardRefresh('attendance');
+                        attendanceRecords = snapshot.empty ? {} : firebaseAttendance;
+                        window.attendance = Object.keys(attendanceRecords).length > 0 ? [{ ...attendanceRecords }] : [];
+                        localStorage.setItem('attendanceRecords', JSON.stringify(attendanceRecords));
+                        console.log('[Attendance] State updated.', {
+                            dates: Object.keys(attendanceRecords).length
+                        });
+                        if (typeof updateComplianceRiskUI === 'function') {
+                            console.log('[ComplianceRisk] refresh after attendance snapshot');
+                            updateComplianceRiskUI();
                         }
+                        renderEmployeeAttendanceList();
+                        updateAttendanceSummary();
+                        updateAttendanceSaveButtonState();
+                        renderAttendanceHeatmap();
+                        tryRunCompliance();
+                        requestDashboardRefresh('attendance');
 
                         updateSyncStatus('attendance', 'synced');
                         markInitialSnapshot('attendance');
@@ -5079,6 +5236,9 @@
                     },
                     (error) => {
                         console.error('[Attendance] Snapshot failure:', error);
+                        attendanceRecords = {};
+                        window.attendance = [];
+                        renderEmployeeAttendanceList();
                         updateSyncStatus('attendance', 'error');
                         setSyncError('attendance', describeSyncError(error));
                         markInitialSnapshot('attendance');
@@ -5088,6 +5248,7 @@
                         }
                     }
                 );
+                realtimeUnsubs.push(attendanceUnsub);
             });
         }
 
@@ -5097,14 +5258,14 @@
         }
 
         async function pushAttendanceToFirebase(options = {}) {
-            if (!ensureFirebaseReady('attendance')) return;
+            if (!currentUserId || !ensureFirebaseReady('attendance')) return;
 
             try {
                 const { doc, setDoc } = window.firestoreFunctions;
 
                 // Upsert local attendance records
                 const upsertPromises = Object.keys(attendanceRecords).map(date => {
-                    const docRef = doc(window.firebaseDb, ATTENDANCE_COLLECTION, date);
+                    const docRef = getUserDocRef(ATTENDANCE_COLLECTION, date);
                     return setDoc(docRef, attendanceRecords[date]);
                 });
 
@@ -5118,47 +5279,62 @@
         }
 
         function startPayrollListener() {
-            if (!ensureFirebaseReady('payroll')) return Promise.resolve(false);
+            if (!currentUserId || !ensureFirebaseReady('payroll')) return Promise.resolve(false);
 
             updateSyncStatus('payroll', 'syncing');
             console.log('[Payroll] Firestore listener start.');
 
-            if (typeof realtimeUnsubscribers.payroll === 'function') {
-                realtimeUnsubscribers.payroll();
+            if (typeof payrollUnsub === 'function') {
+                payrollUnsub();
             }
 
             return new Promise(resolve => {
                 let resolved = false;
                 const { collection, onSnapshot } = window.firestoreFunctions;
 
-                realtimeUnsubscribers.payroll = onSnapshot(
-                    collection(window.firebaseDb, PAYROLL_COLLECTION),
+                payrollUnsub = onSnapshot(
+                    collection(db, 'users', currentUserId, 'payrollRecords'),
                     (snapshot) => {
                         console.log('[Payroll] Snapshot success.', { count: snapshot.size });
-                        const firebasePayroll = snapshot.docs.map(docSnap => ({
-                            id: docSnap.id,
-                            ...docSnap.data()
-                        }));
-                        const recordDocs = firebasePayroll.filter(doc => doc.type !== 'run');
+                        const firebasePayroll = snapshot.docs.map(docSnap => {
+                            const data = docSnap.data() || {};
+                            return {
+                                id: docSnap.id,
+                                ...data,
+                                month: normalizePayrollMonth(data.month)
+                            };
+                        });
+                        const recordDocs = firebasePayroll
+                            .filter(doc => doc.type !== 'run')
+                            .map(doc => normalizePayrollSourceRecord(doc));
                         const runDocs = firebasePayroll.filter(doc => doc.type === 'run');
+                        const runDerivedRecords = runDocs.flatMap((runDoc) => {
+                            const runMonth = normalizePayrollMonth(runDoc.month || `${runDoc.year || ''}-${runDoc.month || ''}`);
+                            const runItems = Array.isArray(runDoc.records)
+                                ? runDoc.records
+                                : Array.isArray(runDoc.payrollData)
+                                    ? runDoc.payrollData
+                                    : [];
+                            return runItems.map((item, idx) => normalizePayrollSourceRecord(item, {
+                                id: `${runDoc.id}_record_${idx}`,
+                                month: runMonth
+                            }));
+                        });
+                        const mergedRecords = recordDocs.length > 0 ? recordDocs : runDerivedRecords;
 
-                        if (snapshot.empty && payrollRecords.length > 0 && !payrollSeeded) {
-                            console.log('[Payroll] Remote empty, seeding from local state.');
-                            payrollSeeded = true;
-                            pushPayrollToFirebase().catch(error => {
-                                console.error('[Payroll] Failed to seed remote data:', error);
-                            });
-                        } else if (snapshot.empty) {
+                        if (snapshot.empty) {
                             payrollRecords = [];
                             payrollRuns = [];
+                            window.payroll = [];
                             localStorage.setItem('payrollRecords', JSON.stringify(payrollRecords));
                             localStorage.setItem('payrollRuns', JSON.stringify(payrollRuns));
                             renderPayrollHistory();
                             updatePayrollSummary();
                             requestDashboardRefresh('payroll');
                         } else {
-                            payrollRecords = recordDocs;
+                            payrollRecords = mergedRecords.filter(record => record.employeeId && record.month);
                             payrollRuns = runDocs;
+                            window.payroll = [...payrollRecords];
                             localStorage.setItem('payrollRecords', JSON.stringify(payrollRecords));
                             localStorage.setItem('payrollRuns', JSON.stringify(payrollRuns));
                             console.log('[Payroll] State updated.', {
@@ -5175,6 +5351,9 @@
                             requestDashboardRefresh('payroll');
                         }
 
+                        console.log('Payroll data:', window.payroll);
+                        tryRunCompliance();
+
                         updateSyncStatus('payroll', 'synced');
                         markInitialSnapshot('payroll');
                         if (!resolved) {
@@ -5184,6 +5363,10 @@
                     },
                     (error) => {
                         console.error('[Payroll] Snapshot failure:', error);
+                        payrollRecords = [];
+                        payrollRuns = [];
+                        window.payroll = [];
+                        renderPayrollHistory();
                         updateSyncStatus('payroll', 'error');
                         setSyncError('payroll', describeSyncError(error));
                         markInitialSnapshot('payroll');
@@ -5193,6 +5376,7 @@
                         }
                     }
                 );
+                realtimeUnsubs.push(payrollUnsub);
             });
         }
 
@@ -5202,7 +5386,7 @@
         }
 
         async function pushPayrollToFirebase(options = {}) {
-            if (!ensureFirebaseReady('payroll')) return;
+            if (!currentUserId || !ensureFirebaseReady('payroll')) return;
 
             const { replaceRemote = false } = options;
 
@@ -5213,7 +5397,7 @@
                 // Upsert local payroll records without deleting remote data
                 const upsertPromises = payrollRecords.map(record => {
                     const recordId = record.id || generateId();
-                    const docRef = doc(window.firebaseDb, PAYROLL_COLLECTION, recordId);
+                    const docRef = getUserDocRef(PAYROLL_COLLECTION, recordId);
                     return setDoc(docRef, { ...record, id: recordId, type: record.type || 'record' });
                 });
 
@@ -5227,11 +5411,11 @@
         }
 
         async function syncCompanySettingsWithFirebase() {
-            if (!isFirebaseAvailable()) return;
+            if (!currentUserId || !isFirebaseAvailable()) return;
 
             try {
                 const { doc, getDoc, setDoc } = window.firestoreFunctions;
-                const settingsRef = doc(window.firebaseDb, 'settings', 'company');
+                const settingsRef = getUserDocRef('settings', 'company');
                 const snapshot = await getDoc(settingsRef);
 
                 if (snapshot.exists()) {
@@ -5247,11 +5431,11 @@
         }
 
         async function pushCompanySettingsToFirebase() {
-            if (!isFirebaseAvailable()) return;
+            if (!currentUserId || !isFirebaseAvailable()) return;
 
             try {
                 const { doc, setDoc } = window.firestoreFunctions;
-                const settingsRef = doc(window.firebaseDb, 'settings', 'company');
+                const settingsRef = getUserDocRef('settings', 'company');
                 await setDoc(settingsRef, companySettings);
             } catch (error) {
                 console.error('Error pushing company settings to Firebase:', error);
@@ -5346,6 +5530,7 @@
             if (!expenseMenu) return;
             expenseMenu.style.display = canManageExpenses() ? '' : 'none';
         }
+        window.updateExpenseNavVisibility = updateExpenseNavVisibility;
 
         // Enhanced Navigation between sections
         function showSection(sectionId) {
@@ -5567,7 +5752,6 @@
             // Sync button
             document.getElementById('sync-payroll-btn').addEventListener('click', function() {
                 syncEmployeesWithFirebase();
-                savePayrollRun(generateFinalPayrollData());
             });
         }
 
@@ -5647,6 +5831,36 @@
             const rawId = emp?.employeeId || emp?.id || '';
             const employeeId = sanitizeId(rawId);
             return { ...emp, employeeId, id: employeeId };
+        }
+
+        function normalizePayrollMonth(month) {
+            const normalized = String(month || '').trim();
+            if (!normalized) return '';
+            const [year, m] = normalized.split('-');
+            if (!year || !m) return normalized;
+            return `${year}-${String(m).padStart(2, '0')}`;
+        }
+
+        function normalizePayrollSourceRecord(source = {}, fallback = {}) {
+            const safeSource = source || {};
+            const safeFallback = fallback || {};
+            const employeeId = String(safeSource.employeeId || safeFallback.employeeId || '').trim();
+            const month = normalizePayrollMonth(safeSource.month || safeFallback.month || '');
+            const basic = Number(safeSource.basic ?? safeSource.basicSalary ?? safeFallback.basic ?? safeFallback.basicSalary) || 0;
+            const pf = Number(safeSource.pf ?? safeFallback.pf) || 0;
+            const esi = Number(safeSource.esi ?? safeFallback.esi) || 0;
+            const net = Number(safeSource.net ?? safeFallback.net) || 0;
+
+            return {
+                ...safeFallback,
+                ...safeSource,
+                employeeId,
+                month,
+                basic,
+                pf,
+                esi,
+                net
+            };
         }
 
         function showEmployeeForm(editingId = '') {
@@ -5949,7 +6163,7 @@
             // Add previous months options
             for (let i = 1; i <= 3; i++) {
                 const prevMonth = new Date(now.getFullYear(), now.getMonth() - i, 1);
-                const prevLastDay = new Date(now.getYear(), now.getMonth() - i + 1, 0);
+                const prevLastDay = new Date(now.getFullYear(), now.getMonth() - i + 1, 0);
                 payPeriodSelect.add(new Option(
                     `${prevMonth.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} - ${prevLastDay.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`,
                     `prev-${i}`
@@ -6225,7 +6439,6 @@
                 leaveDays: absentDays + (halfDay * 0.5)
             };
 
-            await savePayrollSummary(normalizedEmployee, payrollMonth, summary);
             await loadPayrollHistory();
         }
 
@@ -7243,6 +7456,12 @@
 
         // Dashboard Functions
         function loadDashboardData() {
+            const setDashboardText = (id, value) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.textContent = value;
+                }
+            };
             console.log('[Dashboard] Render start.', {
                 employees: employees.length,
                 payrollRecords: payrollRecords.length,
@@ -7272,10 +7491,10 @@
 
             const attendanceRate = activeEmployees ? Math.round((todayPresent / activeEmployees) * 100) : 0;
 
-            document.getElementById('tile-total-employees').textContent = totalEmployees;
-            document.getElementById('tile-active-employees').textContent = `${activeEmployees} active`;
-            document.getElementById('tile-attendance-today').textContent = todayPresent;
-            document.getElementById('tile-attendance-meta').textContent = `${attendanceRate}% checked in`;
+            setDashboardText('tile-total-employees', totalEmployees);
+            setDashboardText('tile-active-employees', `${activeEmployees} active`);
+            setDashboardText('tile-attendance-today', todayPresent);
+            setDashboardText('tile-attendance-meta', `${attendanceRate}% checked in`);
             const payrollTotalEmployees = document.getElementById('total-employees-payroll');
             if (payrollTotalEmployees) payrollTotalEmployees.textContent = activeEmployees;
 
@@ -7291,8 +7510,8 @@
             const pendingPayroll = Math.max(activeEmployees - processedThisMonth, 0);
 
             const payrollStatus = pendingPayroll > 0 ? 'Needs Review' : 'On Track';
-            document.getElementById('payroll-status').textContent = payrollStatus;
-            document.getElementById('payroll-status-meta').textContent = `Processed ${processedThisMonth} · Pending ${pendingPayroll}`;
+            setDashboardText('payroll-status', payrollStatus);
+            setDashboardText('payroll-status-meta', `Processed ${processedThisMonth} · Pending ${pendingPayroll}`);
 
             const processedPayrollElement = document.getElementById('processed-payroll');
             const pendingPayrollElement = document.getElementById('pending-payroll');
@@ -7402,7 +7621,7 @@
         }
 
         function startNotificationsListener() {
-            if (!isFirebaseAvailable()) {
+            if (!currentUserId || !isFirebaseAvailable()) {
                 markInitialSnapshot('notifications');
                 return Promise.resolve(false);
             }
@@ -7414,7 +7633,7 @@
                 return Promise.resolve(false);
             }
 
-            if (typeof realtimeUnsubscribers.notifications === 'function') {
+            if (typeof notificationsUnsub === 'function') {
                 markInitialSnapshot('notifications');
                 return Promise.resolve(true);
             }
@@ -7426,8 +7645,8 @@
                 let resolved = false;
                 const { collection, onSnapshot } = window.firestoreFunctions;
 
-                realtimeUnsubscribers.notifications = onSnapshot(
-                    collection(window.firebaseDb, 'notifications'),
+                notificationsUnsub = onSnapshot(
+                    getUserCollectionRef('notifications'),
                     (snapshot) => {
                         console.log('[Notifications] Snapshot success.', { count: snapshot.size });
                         const notifications = snapshot.docs.map(docSnap => ({
@@ -7461,6 +7680,7 @@
                         }
                     }
                 );
+                realtimeUnsubs.push(notificationsUnsub);
             });
         }
 
@@ -7514,15 +7734,15 @@
         }
 
         async function deleteNotification(id) {
-            if (!isFirebaseAvailable()) return;
+            if (!currentUserId || !isFirebaseAvailable()) return;
             const { deleteDoc, doc } = window.firestoreFunctions;
-            await deleteDoc(doc(window.firebaseDb, 'notifications', id));
+            await deleteDoc(getUserDocRef('notifications', id));
         }
 
         // ComplianceService module
         const ComplianceService = (() => {
             const PAYROLL_COLLECTION = 'payrollRecords';
-            const COMPLIANCE_EVENTS_COLLECTION = 'complianceEvents';
+            const COMPLIANCE_RESULTS_COLLECTION = 'complianceResults';
             const SEVERITY_WEIGHTS = Object.freeze({ high: 30, medium: 15, low: 5 });
             const RISK_LEVELS = Object.freeze([
                 { label: 'CRITICAL', min: 90 },
@@ -7577,12 +7797,29 @@
             }
 
             function getFirestoreContext() {
-                if (!window.firebaseDb || !window.firestoreFunctions) {
+                if (!currentUserId || !window.firebaseDb || !window.firestoreFunctions) {
                     return null;
                 }
+
+                const fx = {
+                    ...window.firestoreFunctions,
+                    writeBatch: window.firestoreFunctions.writeBatch || writeBatch,
+                    query: window.firestoreFunctions.query || query,
+                    where: window.firestoreFunctions.where || where,
+                    getDocs: window.firestoreFunctions.getDocs || getDocs,
+                    collection: window.firestoreFunctions.collection || collection,
+                    onSnapshot: window.firestoreFunctions.onSnapshot || onSnapshot,
+                    doc: window.firestoreFunctions.doc || doc,
+                    setDoc: window.firestoreFunctions.setDoc || setDoc,
+                };
+
+                if (typeof fx.writeBatch !== 'function') {
+                    return null;
+                }
+
                 return {
                     db: window.firebaseDb,
-                    fx: window.firestoreFunctions
+                    fx
                 };
             }
 
@@ -7689,18 +7926,29 @@
 
             function normalizePayrollRecord(id, data) {
                 const source = data || {};
+                const basic = Number(source.basic ?? source.basicSalary) || 0;
+                const hra = Number(source.hra) || 0;
+                const allowances = Number(source.allowances) || 0;
+                const gross = Number(source.gross) || Number(source.earnings) || (basic + hra + allowances);
+                const pf = Number(source.pf) || 0;
+                const esi = Number(source.esi) || 0;
+                const deductions = Number(source.deductions) || (pf + esi);
+                const net = Number(source.net) || (gross - deductions);
                 return {
                     id,
                     employeeId: String(source.employeeId || '').trim(),
                     month: typeof normalizePayrollMonth === 'function' ? normalizePayrollMonth(source.month) : String(source.month || ''),
-                    gross: Number(source.gross) || 0,
-                    net: Number(source.net) || 0,
-                    deductions: Number(source.deductions) || 0,
-                    pf: Number(source.pf) || 0,
-                    esi: Number(source.esi) || 0,
+                    basic,
+                    hra,
+                    allowances,
+                    gross,
+                    net,
+                    deductions,
+                    pf,
+                    esi,
                     workingDays: Number(source.workingDays) || 0,
                     presentDays: Number(source.presentDays) || 0,
-                    generatedAt: source.generatedAt || null,
+                    generatedAt: source.generatedAt || source.createdAt || null,
                     type: source.type || '',
                     raw: source
                 };
@@ -7708,18 +7956,19 @@
 
             // Data Fetch Layer
             async function fetchPayrollSummaries(month = '') {
+                if (!currentUserId) return [];
                 const firestore = getFirestoreContext();
                 if (!firestore) {
                     throw new Error('Firebase not ready');
                 }
 
                 const { db, fx } = firestore;
-                const constraints = [fx.where('type', '==', 'summary')];
+                const constraints = [];
                 if (month) {
-                    constraints.push(fx.where('month', '==', month));
+                    constraints.push(fx.where('month', '==', normalizePayrollMonth(month)));
                 }
 
-                const payrollQuery = fx.query(fx.collection(db, PAYROLL_COLLECTION), ...constraints);
+                const payrollQuery = fx.query(fx.collection(db, 'users', currentUserId, PAYROLL_COLLECTION), ...constraints);
                 const snapshot = await fx.getDocs(payrollQuery);
                 return snapshot.docs.map((docSnap) => normalizePayrollRecord(docSnap.id, docSnap.data()));
             }
@@ -7807,16 +8056,23 @@
                     log('warn', 'Skipping compliance persistence because Firebase is not ready.', { scanId });
                     return;
                 }
+                if (!currentUserId) {
+                    throw new Error('Missing authenticated user context for compliance persistence.');
+                }
 
                 const { db, fx } = firestore;
                 const batch = fx.writeBatch(db);
-                const summaryRef = fx.doc(db, COMPLIANCE_EVENTS_COLLECTION, `summary_${scanId}`);
+                const complianceResultsCollectionRef = fx.collection(db, 'users', currentUserId, COMPLIANCE_RESULTS_COLLECTION);
+                const summaryRef = fx.doc(complianceResultsCollectionRef, `summary_${scanId}`);
+                const createdAt = fx.serverTimestamp();
 
                 employeeResults.forEach((result) => {
-                    const docRef = fx.doc(db, COMPLIANCE_EVENTS_COLLECTION, `${scanId}_${result.employeeId}_${result.month}`);
+                    const docRef = fx.doc(complianceResultsCollectionRef, `${scanId}_${result.employeeId}_${result.month}`);
                     batch.set(docRef, {
                         employeeId: result.employeeId,
                         month: result.month,
+                        issues: result.violations,
+                        createdAt,
                         violations: result.violations,
                         riskScore: result.riskScore,
                         riskLevel: result.riskLevel,
@@ -7828,6 +8084,8 @@
                 batch.set(summaryRef, {
                     employeeId: '__summary__',
                     month: summary.month || 'ALL',
+                    issues: [],
+                    createdAt,
                     violations: [],
                     riskScore: summary.complianceScore,
                     riskLevel: summary.systemRiskLevel,
@@ -8021,17 +8279,16 @@
                 const month = options.month ?? getMonthValue();
                 state.monthFilter = month || '';
                 const now = Date.now();
-                if (state.isScanning || now < state.scanDebounceUntil) {
-                    log('warn', 'Scan ignored due to debounce or active execution.', { isScanning: state.isScanning, scanDebounceUntil: state.scanDebounceUntil, now });
+                if (state.isScanning) {
+                    log('warn', 'Scan ignored due to active execution.', { isScanning: state.isScanning, scanDebounceUntil: state.scanDebounceUntil, now });
                     return getDashboardState();
                 }
-
-                state.scanDebounceUntil = now + 1200;
-                state.lastScanId = `scan_${now}`;
-                setScanningState(true);
-                setStatus('Running', 'Compliance scan is running across payroll summaries.', 'running');
-
                 try {
+                    setScanningState(true);
+                    state.scanDebounceUntil = now + 1200;
+                    state.lastScanId = `scan_${now}`;
+                    setStatus('Running', 'Compliance scan is running across payroll summaries.', 'running');
+
                     const records = await fetchPayrollSummaries(month);
                     state.payrollMap = new Map(records.map((record) => [buildRecordKey(record), record]));
                     refreshMonthOptions(records);
@@ -8068,6 +8325,25 @@
                     log('error', 'Bulk compliance scan failed.', { message: error.message });
                     setStatus('Error', `Compliance scan failed: ${error.message}`, 'error');
                     throw error;
+                } finally {
+                    setScanningState(false);
+                }
+            }
+
+            async function runPayrollRules(payload = {}) {
+                if (Array.isArray(payload.employees)) {
+                    window.employees = payload.employees;
+                }
+                if (Array.isArray(payload.payroll)) {
+                    window.payroll = payload.payroll;
+                }
+                if (Array.isArray(payload.attendance)) {
+                    window.attendance = payload.attendance;
+                }
+                try {
+                    return await runBulkComplianceScan({
+                        month: payload.month || state.monthFilter || getMonthValue()
+                    });
                 } finally {
                     setScanningState(false);
                 }
@@ -8120,13 +8396,13 @@
 
             function attachRealtimeListener() {
                 const firestore = getFirestoreContext();
-                if (!firestore || typeof firestore.fx.onSnapshot !== 'function') {
+                if (!currentUserId || !firestore || typeof firestore.fx.onSnapshot !== 'function') {
                     log('warn', 'Realtime listener not attached because Firebase is unavailable.');
                     return;
                 }
 
                 const { db, fx } = firestore;
-                const complianceQuery = fx.query(fx.collection(db, PAYROLL_COLLECTION), fx.where('type', '==', 'summary'));
+                const complianceQuery = fx.query(fx.collection(db, 'users', currentUserId, PAYROLL_COLLECTION));
                 state.unsubscribe = fx.onSnapshot(complianceQuery, (snapshot) => {
                     const changedRecords = [];
                     let requiresFullRefresh = false;
@@ -8163,6 +8439,7 @@
                     log('error', 'Realtime listener failed.', { message: error.message });
                     setStatus('Error', `Realtime compliance listener failed: ${error.message}`, 'error');
                 });
+                complianceUnsubs.push(state.unsubscribe);
             }
 
             function refreshMonthOptions(records = Array.from(state.payrollMap.values())) {
@@ -8200,7 +8477,9 @@
             }
 
             function init() {
-                if (state.initialized) return;
+                if (state.initialized) {
+                    teardown();
+                }
                 cacheDom();
                 bindEvents();
                 refreshMonthOptions([]);
@@ -8215,6 +8494,7 @@
                 if (typeof state.unsubscribe === 'function') {
                     state.unsubscribe();
                 }
+                complianceUnsubs = complianceUnsubs.filter((unsub) => unsub !== state.unsubscribe);
                 if (state.pendingRealtimeTimer) {
                     clearTimeout(state.pendingRealtimeTimer);
                 }
@@ -8230,6 +8510,13 @@
                 persistComplianceResults,
                 renderComplianceDashboard,
                 runBulkComplianceScan,
+                runPayrollRules,
+                get isScanning() {
+                    return state.isScanning;
+                },
+                set isScanning(value) {
+                    setScanningState(Boolean(value));
+                },
                 refreshMonthOptions,
                 getDashboardState,
                 openViolationModal
@@ -8242,20 +8529,32 @@
         window.computeRiskScore = (...args) => window.ComplianceService.computeRiskScore(...args);
         window.persistComplianceResults = (...args) => window.ComplianceService.persistComplianceResults(...args);
         window.renderComplianceDashboard = (...args) => window.ComplianceService.renderComplianceDashboard(...args);
+        function formatPayrollRunDate(value) {
+            if (!value) return '';
+            if (typeof value?.toDate === 'function') {
+                return value.toDate().toLocaleDateString();
+            }
+            if (typeof value?.seconds === 'number') {
+                return new Date(value.seconds * 1000).toLocaleDateString();
+            }
+            const parsed = new Date(value);
+            return Number.isNaN(parsed.getTime()) ? '' : parsed.toLocaleDateString();
+        }
+
         async function savePayrollRunSnapshot({ period, paymentDate, records }) {
-            if (!ensureFirebaseReady('payroll')) return;
+            if (!currentUserId || !ensureFirebaseReady('payroll')) return;
 
             try {
                 const { addDoc, collection, serverTimestamp } = window.firestoreFunctions;
                 const payrollDate = paymentDate ? new Date(paymentDate) : new Date();
-                const selectedMonth = payrollDate.toLocaleString('default', { month: 'long' });
                 const selectedYear = payrollDate.getFullYear();
+                const payrollMonth = normalizePayrollMonth(`${selectedYear}-${payrollDate.getMonth() + 1}`);
                 const employeeCount = records.length;
                 const totalPayout = records.reduce((sum, record) => sum + (Number(record.net) || 0), 0);
 
-                console.log('[Payroll] Run write start.', { month: selectedMonth, year: selectedYear, employeeCount });
-                const docRef = await addDoc(collection(window.firebaseDb, PAYROLL_COLLECTION), {
-                    month: selectedMonth,
+                console.log('[Payroll] Run write start.', { month: payrollMonth, year: selectedYear, employeeCount });
+                const docRef = await addDoc(getUserCollectionRef(PAYROLL_COLLECTION), {
+                    month: payrollMonth,
                     year: selectedYear,
                     employeeCount,
                     totalPayout,
@@ -8295,7 +8594,7 @@
                     <td>${r.gross || 0}</td>
                     <td>${r.deductions || 0}</td>
                     <td>${r.net || 0}</td>
-                    <td>${r.generatedAt ? new Date(r.generatedAt.seconds * 1000).toLocaleDateString() : '-'}</td>
+                    <td>${formatPayrollRunDate(r.generatedAt) || '-'}</td>
                 </tr>
             `).join('');
         }
@@ -8326,12 +8625,15 @@
                 period,
                 paymentDate,
                 paymentMethod,
+                basic: basicSalary,
                 basicSalary,
+                hra: parseFloat(document.getElementById('hra').value) || 0,
                 allowances,
                 gross,
                 net,
                 deductions,
                 pf,
+                esi: parseFloat(document.getElementById('esi').value) || 0,
                 workingDays,
                 presentDays,
                 type: 'summary',
@@ -8370,7 +8672,7 @@ Payment Method: ${record.paymentMethod}`);
             }
         }
         
-        function viewPayrollRecord(recordId) {
+        function viewPayrollRunRecord(recordId) {
             const run = payrollRuns.find(r => r.id === recordId);
             if (run) {
                 const payrollList = Array.isArray(run.payrollData) ? run.payrollData : [];
@@ -8388,11 +8690,11 @@ Employees: ${employeeSummary}`);
         }
         
         async function deletePayrollRecord(recordId) {
-            if (!ensureFirebaseReady('payroll')) return;
+            if (!currentUserId || !ensureFirebaseReady('payroll')) return;
             if (confirm('Are you sure you want to delete this payroll run?')) {
                 try {
                     const { doc, deleteDoc } = window.firestoreFunctions;
-                    await deleteDoc(doc(window.firebaseDb, PAYROLL_COLLECTION, recordId));
+                    await deleteDoc(getUserDocRef(PAYROLL_COLLECTION, recordId));
                     alert('Payroll run deleted successfully!');
                 } catch (error) {
                     console.error('[Payroll] Delete failed:', error);
@@ -9185,24 +9487,21 @@ Employees: ${employeeSummary}`);
         }
 
         async function loadPayrollHistory() {
-            if (!ensureFirebaseReady('payroll')) {
+            if (!currentUserId || !ensureFirebaseReady('payroll')) {
                 renderPayrollHistory([]);
                 return [];
             }
 
             try {
-                const { getDocs, collection, query, orderBy } = window.firestoreFunctions;
-                const payrollQuery = query(
-                    collection(window.firebaseDb, 'payrollRecords'),
-                    orderBy('generatedAt', 'desc')
-                );
-                const snapshot = await getDocs(payrollQuery);
+                const { getDocs } = window.firestoreFunctions;
+                const snapshot = await getDocs(getUserCollectionRef('payrollRecords'));
                 const records = snapshot.docs
-                    .map(docSnap => ({
-                        id: docSnap.id,
-                        ...docSnap.data()
-                    }))
-                    .filter(record => record.type === 'summary');
+                    .map(docSnap => normalizePayrollRecord(docSnap.id, docSnap.data()))
+                    .sort((a, b) => {
+                        const aDate = new Date(a.generatedAt || 0).getTime();
+                        const bDate = new Date(b.generatedAt || 0).getTime();
+                        return bDate - aDate;
+                    });
 
                 payrollRecords = records;
                 localStorage.setItem('payrollRecords', JSON.stringify(payrollRecords));
@@ -9270,8 +9569,11 @@ Employees: ${employeeSummary}`);
         window.shareAttendanceImage = shareAttendanceImage;
         window.renderPayrollAnomalies = renderPayrollAnomalies;
         window.filterEmployeesByStatus = filterEmployeesByStatus;
+        window.initializeApplication = initializeApplication;
         window.startRealtimeListeners = startRealtimeListeners;
-        window.teardownRealtimeListeners = teardownRealtimeListeners;
+        window.teardownRealtimeListeners = stopRealtimeListeners;
+        window.stopRealtimeListeners = stopRealtimeListeners;
+        window.resetAppState = resetAppState;
         window.requestDashboardRefresh = requestDashboardRefresh;
         window.refreshEmployeeData = function() {
             renderEmployeeTable();
@@ -9282,17 +9584,7 @@ Employees: ${employeeSummary}`);
     </script>
 
     <script src="./complianceRulesIndia.js"></script>
-    <script src="./complianceRiskUI.js"></script>
+    <script type="module" src="./complianceRiskUI.js"></script>
     <script src="./payrollAnomalyDetector.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-

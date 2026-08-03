@@ -1,13 +1,26 @@
 import { useEffect, useMemo, useState } from 'react';
-import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { onSnapshot, orderBy, query, where } from 'firebase/firestore';
 
-import { getFirestoreDb, listenComplianceSummary } from './firebaseService.js';
+import {
+  getFirestoreDb,
+  getUserScopedCollectionRef,
+  listenComplianceSummary,
+  listenToAuthState,
+} from './firebaseService.js';
 import Header from './components/Header.jsx';
 
-const PAYROLL_COLLECTION = 'payrollRecords';
+const PAYROLL_RUNS_COLLECTION = 'payrollRuns';
+const PAYROLL_RECORDS_COLLECTION = 'payrollRecords';
 const ATTENDANCE_COLLECTION = 'attendanceRecords';
 const EMPLOYEES_COLLECTION = 'employees';
 const normalizeDateKey = (date = new Date()) => date.toISOString().split('T')[0];
+const normalizePayrollMonth = (month) => {
+  const monthValue = String(month || '').trim();
+  if (!monthValue.includes('-')) return monthValue;
+  const [year, m] = monthValue.split('-');
+  return `${year}-${String(m).padStart(2, '0')}`;
+};
+const isNormalizedPayrollMonth = (month) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(month || '').trim());
 
 const parseTimestamp = (value) => {
   if (!value) return null;
@@ -17,6 +30,8 @@ const parseTimestamp = (value) => {
 };
 
 export default function Dashboard() {
+  const selectedMonth = new Date().toISOString().slice(0, 7);
+  const normalizedMonth = normalizePayrollMonth(selectedMonth);
   const [payrollRuns, setPayrollRuns] = useState([]);
   const [attendanceRecords, setAttendanceRecords] = useState({});
   const [employees, setEmployees] = useState([]);
@@ -24,46 +39,100 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const db = getFirestoreDb();
-    const unsubscribers = [];
+    getFirestoreDb();
+    let dataUnsubscribers = [];
 
-    unsubscribers.push(
-      onSnapshot(
-        query(collection(db, PAYROLL_COLLECTION), orderBy('generatedAt', 'desc')),
-        (snapshot) => {
-          setPayrollRuns(snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() })));
-        }
-      )
-    );
+    const resetUiState = () => {
+      setPayrollRuns([]);
+      setAttendanceRecords({});
+      setEmployees([]);
+      setComplianceReports([]);
+    };
 
-    unsubscribers.push(
-      onSnapshot(collection(db, ATTENDANCE_COLLECTION), (snapshot) => {
-        const records = {};
-        snapshot.forEach((docSnap) => {
-          records[docSnap.id] = docSnap.data();
-        });
-        setAttendanceRecords(records);
-      })
-    );
+    const unsubscribeAuth = listenToAuthState(({ userId }) => {
+      dataUnsubscribers.forEach((unsubscribe) => unsubscribe());
+      dataUnsubscribers = [];
+      resetUiState();
 
-    unsubscribers.push(
-      onSnapshot(collection(db, EMPLOYEES_COLLECTION), (snapshot) => {
-        setEmployees(snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() })));
-      })
-    );
+      if (!userId) {
+        setLoading(false);
+        return;
+      }
 
-    unsubscribers.push(
-      listenComplianceSummary((reports) => {
-        setComplianceReports(reports);
-      })
-    );
+      let runsFromNewCollection = [];
+      let runsFromLegacyCollection = [];
+      const syncRuns = () => {
+        const source = runsFromNewCollection.length ? runsFromNewCollection : runsFromLegacyCollection;
+        setPayrollRuns(source);
+      };
 
-    setLoading(false);
+      dataUnsubscribers.push(
+        onSnapshot(
+          query(
+            getUserScopedCollectionRef(PAYROLL_RUNS_COLLECTION, userId),
+            where('month', '==', normalizedMonth),
+            orderBy('generatedAt', 'desc')
+          ),
+          (snapshot) => {
+            runsFromNewCollection = snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }));
+            syncRuns();
+          }
+        )
+      );
+
+      dataUnsubscribers.push(
+        onSnapshot(
+          query(
+            getUserScopedCollectionRef(PAYROLL_RECORDS_COLLECTION, userId),
+            where('month', '==', normalizedMonth),
+            orderBy('generatedAt', 'desc')
+          ),
+          (snapshot) => {
+            runsFromLegacyCollection = snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }));
+            runsFromLegacyCollection.forEach((run) => {
+              if (run?.month && !isNormalizedPayrollMonth(run.month)) {
+                console.warn('[Payroll] Found non-normalized month in payrollRecords:', run.month, run.id);
+              }
+            });
+            syncRuns();
+          }
+        )
+      );
+
+      dataUnsubscribers.push(
+        onSnapshot(getUserScopedCollectionRef(ATTENDANCE_COLLECTION, userId), (snapshot) => {
+          const records = {};
+          snapshot.forEach((docSnap) => {
+            records[docSnap.id] = docSnap.data()?.records || {};
+          });
+          setAttendanceRecords(records);
+        })
+      );
+
+      dataUnsubscribers.push(
+        onSnapshot(getUserScopedCollectionRef(EMPLOYEES_COLLECTION, userId), (snapshot) => {
+          setEmployees(snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() })));
+        })
+      );
+
+      dataUnsubscribers.push(
+        listenComplianceSummary(
+          (reports) => {
+            setComplianceReports(reports);
+          },
+          undefined,
+          userId
+        )
+      );
+
+      setLoading(false);
+    });
 
     return () => {
-      unsubscribers.forEach((unsubscribe) => unsubscribe());
+      unsubscribeAuth();
+      dataUnsubscribers.forEach((unsubscribe) => unsubscribe());
     };
-  }, []);
+  }, [normalizedMonth]);
 
   const metrics = useMemo(() => {
     const totalEmployees = employees.length;
@@ -119,6 +188,11 @@ export default function Dashboard() {
     <div className="min-h-screen bg-slate-50">
       <Header />
       <main className="px-6 py-8">
+        {employees.length === 0 && (
+          <div className="mb-6 rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-700">
+            No data yet. Start by adding employees.
+          </div>
+        )}
         <div className="dashboard-grid">
           <div className="dashboard-card">
             <h4>Total Employees</h4>
